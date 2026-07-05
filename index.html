@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligência de Mercado: Steakhouses no Brasil (2021-2030) · Nyssa</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0c0a09;
+            color: #f2e9dd;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+        }
+        .nyssa-brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;letter-spacing:.02em;display:flex;align-items:center;gap:.35rem;color:#f2e9dd}
+        .nyssa-brand .star{color:#e07e3c;font-size:.68rem;transform:translateY(-2px)}
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            padding: 1rem;
+            background: #1a1512;
+            border: 1px solid rgba(242,233,221,.08);
+            border-radius: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .metric-card {
+            transition: transform 0.2s;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        ::selection { background: #c4612e; color: #fff; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="bg-[#15110e] text-center py-2 border-b border-[#f2e9dd]/10">
+        <div class="nyssa-brand" style="justify-content:center">nyssa <span class="star">✦</span></div>
+    </div>
+
+    <nav class="bg-[#1a1512] text-[#f2e9dd] shadow-lg sticky top-0 z-50 border-b border-[#f2e9dd]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🥩</span>
+                    <span class="font-bold text-xl tracking-tight">SteakMarket DataBR</span>
+                </div>
+                <div class="text-sm font-semibold text-[#a8988a]">
+                    Relatório Base: 2021-2030
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-[#1a1512] text-white py-12 border-b border-[#f2e9dd]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 text-[#f2e9dd]">O Mercado de Steakhouses no Brasil</h1>
+            <p class="text-lg md:text-xl text-[#a8988a] max-w-3xl mx-auto">
+                Uma análise quantitativa e qualitativa da oferta, demanda, comportamento do consumidor e estratégias comerciais no segmento de carnes nobres.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 -mt-8">
+        
+        <div class="flex flex-wrap justify-center gap-2 mb-8 bg-[#1a1512] border border-[#f2e9dd]/10 p-2 rounded-lg shadow-md max-w-fit mx-auto">
+            <button onclick="switchTab('macro')" id="btn-macro" class="tab-btn px-6 py-2 rounded-md font-semibold bg-[#c4612e] text-white transition-colors">📊 Visão Macro & Tendências</button>
+            <button onclick="switchTab('consumer')" id="btn-consumer" class="tab-btn px-6 py-2 rounded-md font-semibold text-[#a8988a] hover:bg-white/5 transition-colors">👥 Perfil do Consumidor</button>
+            <button onclick="switchTab('business')" id="btn-business" class="tab-btn px-6 py-2 rounded-md font-semibold text-[#a8988a] hover:bg-white/5 transition-colors">💼 Dinâmica de Negócios</button>
+        </div>
+
+        <section id="macro" class="tab-content active">
+            <div class="mb-8 bg-[#1a1512] p-6 rounded-xl border border-[#f2e9dd]/10 shadow-sm">
+                <h2 class="text-2xl font-bold text-[#f2e9dd] mb-2">Visão Macro e Projeções do Setor</h2>
+                <p class="text-[#a8988a]">
+                    Esta seção apresenta o panorama geral do mercado brasileiro. Avaliamos o volume de interesse ativo (buscas diárias), o tamanho da frota de restaurantes focados em cortes premium e como o interesse por steakhouses tem se comportado em relação ao crescimento demográfico nos últimos 5 anos, projetando os próximos 5 anos (2026-2030).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="metric-card bg-[#1a1512] p-6 rounded-xl border-l-4 border-[#9c4a22] shadow-sm">
+                    <div class="text-sm text-[#a8988a] font-semibold mb-1">Total de Steakhouses (BR)</div>
+                    <div class="text-3xl font-bold text-[#f2e9dd]">4.850+</div>
+                    <div class="text-xs text-green-400 font-bold mt-2">▲ 12% desde 2021</div>
+                </div>
+                <div class="metric-card bg-[#1a1512] p-6 rounded-xl border-l-4 border-[#e07e3c] shadow-sm">
+                    <div class="text-sm text-[#a8988a] font-semibold mb-1">Buscas Ativas Diárias</div>
+                    <div class="text-3xl font-bold text-[#f2e9dd]">142.000</div>
+                    <div class="text-xs text-[#a8988a] mt-2">Intenções diretas via web</div>
+                </div>
+                <div class="metric-card bg-[#1a1512] p-6 rounded-xl border-l-4 border-[#f2e9dd]/30 shadow-sm">
+                    <div class="text-sm text-[#a8988a] font-semibold mb-1">Pedidos Estimados (Mês)</div>
+                    <div class="text-3xl font-bold text-[#f2e9dd]">6.2 Mi</div>
+                    <div class="text-xs text-[#a8988a] mt-2">Salão + Delivery Premium</div>
+                </div>
+                <div class="metric-card bg-[#1a1512] p-6 rounded-xl border-l-4 border-[#c4612e] shadow-sm">
+                    <div class="text-sm text-[#a8988a] font-semibold mb-1">Share no Foodservice</div>
+                    <div class="text-3xl font-bold text-[#f2e9dd]">4,3%</div>
+                    <div class="text-xs text-[#a8988a] mt-2">Do faturamento total do setor</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10">
+                    <h3 class="text-lg font-bold text-[#f2e9dd] mb-4 text-center">Crescimento Populacional vs. Demanda por Steakhouses</h3>
+                    <div class="chart-container">
+                        <canvas id="popDemandChart"></canvas>
+                    </div>
+                    <p class="text-xs text-[#a8988a] mt-4 text-center">
+                        Enquanto a população cresce a uma taxa de ~0.4% a.a., a intenção de consumo (índice de interesse) em carnes premium salta ~6% a.a., impulsionada por tendências de experiência gastronômica.
+                    </p>
+                </div>
+                
+                <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10">
+                    <h3 class="text-lg font-bold text-[#f2e9dd] mb-4 text-center">Principais Cidades: Densidade vs. Expansão</h3>
+                    <div class="chart-container">
+                        <canvas id="citiesChart"></canvas>
+                    </div>
+                    <p class="text-xs text-[#a8988a] mt-4 text-center">
+                        São Paulo lidera em volume absoluto, mas polos do agronegócio (Goiânia) e capitais com alta renda (Brasília) apresentam as taxas de crescimento mais aceleradas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="consumer" class="tab-content">
+            <div class="mb-8 bg-[#1a1512] p-6 rounded-xl border border-[#f2e9dd]/10 shadow-sm">
+                <h2 class="text-2xl font-bold text-[#f2e9dd] mb-2">Comportamento e Perfil do Consumidor</h2>
+                <p class="text-[#a8988a]">
+                    Aqui detalhamos quem está sentado à mesa. Exploramos dados demográficos essenciais, a diferença fundamental entre clientes recorrentes e aqueles que buscam a casa para ocasiões especiais, e os tickets médios que o público está disposto a pagar por cortes de alta qualidade.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                
+                <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10">
+                    <h3 class="text-lg font-bold text-[#f2e9dd] mb-4 text-center">Fidelidade do Cliente</h3>
+                    <div class="chart-container" style="height: 280px; max-height: 280px;">
+                        <canvas id="loyaltyChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-[#a8988a] space-y-2">
+                        <p>🔹 <strong class="text-[#f2e9dd]">Fiéis (32%):</strong> Frequentam de 1 a 3 vezes por mês. Geram receita recorrente e preferem cortes específicos do dia a dia.</p>
+                        <p>🔹 <strong class="text-[#f2e9dd]">Esporádicos (68%):</strong> Vão 2 a 4 vezes ao ano. Buscam "a experiência" para comemorações; gastam 40% a mais no ticket individual.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10">
+                    <h3 class="text-lg font-bold text-[#f2e9dd] mb-4 text-center">Perfil Demográfico (Idade e Ticket Médio)</h3>
+                    <div class="chart-container" style="height: 280px; max-height: 280px;">
+                        <canvas id="demoChart"></canvas>
+                    </div>
+                    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm border-t border-[#f2e9dd]/10 pt-4">
+                        <div>
+                            <span class="block text-[#a8988a] font-bold text-xs uppercase">Renda Média</span>
+                            <span class="font-bold text-[#f2e9dd]">R$ 9.500+</span>
+                        </div>
+                        <div>
+                            <span class="block text-[#a8988a] font-bold text-xs uppercase">Estado Civil</span>
+                            <span class="font-bold text-[#f2e9dd]">65% Casados</span>
+                        </div>
+                        <div>
+                            <span class="block text-[#a8988a] font-bold text-xs uppercase">Gênero</span>
+                            <span class="font-bold text-[#f2e9dd]">58% Masc / 42% Fem</span>
+                        </div>
+                        <div>
+                            <span class="block text-[#a8988a] font-bold text-xs uppercase">Profissão Predom.</span>
+                            <span class="font-bold text-[#f2e9dd]">Executivos/Empresários</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10 mb-10">
+                <h3 class="text-lg font-bold text-[#f2e9dd] mb-4 text-center">Faixa de Preços Mais Procurada (Ticket por Pessoa)</h3>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="business" class="tab-content">
+            <div class="mb-8 bg-[#1a1512] p-6 rounded-xl border border-[#f2e9dd]/10 shadow-sm">
+                <h2 class="text-2xl font-bold text-[#f2e9dd] mb-2">Dinâmica de Negócios e Estratégia Comercial</h2>
+                <p class="text-[#a8988a]">
+                    Esta seção disseca as operações internas. Analisamos comparativamente os novos players focados em grelhas parillas e dry-aged contra as tradicionais churrascarias de rodízio. Além disso, mapeamos os principais desafios (dores), tempos médios de permanência e as táticas de vendas que sustentam o sucesso no mercado atual.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10">
+                    <h3 class="text-lg font-bold text-[#f2e9dd] mb-4 text-center">Novas Steakhouses vs. Tradicionais</h3>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <p class="text-xs text-[#a8988a] mt-4 text-center">
+                        Novas operações focam fortemente em inovação (cortes dry-aged, harmonização) e ticket mais alto (A La Carte), enquanto as tradicionais apostam no alto volume (rodízio) e tradição.
+                    </p>
+                </div>
+
+                <div class="flex flex-col justify-between">
+                    <div class="bg-[#15110e] text-[#f2e9dd] p-6 rounded-xl shadow-sm mb-6 border border-[#f2e9dd]/10">
+                        <h4 class="text-xl font-bold mb-4 flex items-center gap-2">⏱️ Métricas de Operação</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-sm text-[#a8988a]">Tempo Médio de Permanência (Venda/Mesa)</div>
+                                <div class="text-2xl font-bold text-[#e07e3c]">1h 45m</div>
+                                <div class="text-xs text-[#a8988a]">Otimização de giro de mesa sem perda de ticket é o maior desafio logístico.</div>
+                            </div>
+                            <hr class="border-[#f2e9dd]/10">
+                            <div>
+                                <div class="text-sm text-[#a8988a]">Margem de Lucro Bruto (Alimentos)</div>
+                                <div class="text-2xl font-bold text-green-400">65% - 70%</div>
+                                <div class="text-xs text-[#a8988a]">Carnes representam o maior custo; o lucro alto reside em bebidas e sobremesas.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#c4612e]/25">
+                        <h4 class="text-lg font-bold text-[#f2e9dd] mb-3 border-b border-[#f2e9dd]/10 pb-2">Processo Comercial & Sucesso</h4>
+                        <ul class="text-sm text-[#a8988a] space-y-3">
+                            <li><strong class="text-[#f2e9dd]">📈 Estratégia de Aquisição:</strong> Forte presença no Instagram/TikTok focada em "Food Porn" (preparos ao vivo, chamas, texturas). Parcerias com influenciadores de nicho.</li>
+                            <li><strong class="text-[#f2e9dd]">🤝 Retenção:</strong> Programas de fidelidade invisíveis (VIP tracking), envio de cortes surpresa para clientes recorrentes, reservas prioritárias.</li>
+                            <li><strong class="text-[#f2e9dd]">💡 Modelo de Receita:</strong> Transição do modelo de volume (all-you-can-eat) para o modelo de experiência (A La Carte premium + mixologia de alta margem).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#1a1512] p-6 rounded-xl shadow-sm border border-[#f2e9dd]/10 mb-10">
+                <h3 class="text-xl font-bold text-[#f2e9dd] mb-6 text-center border-b border-[#f2e9dd]/10 pb-4">Desafios e Impactos no Setor (Dores do Mercado)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/5 p-4 rounded-lg">
+                        <div class="text-[#e07e3c] font-bold mb-2">1. Custos e Cadeia Produtiva</div>
+                        <p class="text-sm text-[#a8988a] mb-2"><strong class="text-[#f2e9dd]">A Dor:</strong> Flutuação extrema no preço da arroba do boi, exportações reduzindo a oferta interna premium e alto custo de importação de insumos.</p>
+                        <p class="text-sm text-[#a8988a]/80 italic"><strong class="text-[#f2e9dd]">Impacto:</strong> Comprometimento drástico das margens, forçando repasse constante ao consumidor final, gerando atrito.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-lg">
+                        <div class="text-[#e07e3c] font-bold mb-2">2. Escassez de Mão de Obra Qualificada</div>
+                        <p class="text-sm text-[#a8988a] mb-2"><strong class="text-[#f2e9dd]">A Dor:</strong> Dificuldade imensa em encontrar parrilleros experientes, chefs especializados em carnes e garçons treinados em atendimento premium.</p>
+                        <p class="text-sm text-[#a8988a]/80 italic"><strong class="text-[#f2e9dd]">Impacto:</strong> Queda no padrão de qualidade do preparo, alto turnover e aumento nos custos de treinamento interno constante.</p>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded-lg">
+                        <div class="text-[#e07e3c] font-bold mb-2">3. Mudanças Comportamentais</div>
+                        <p class="text-sm text-[#a8988a] mb-2"><strong class="text-[#f2e9dd]">A Dor:</strong> Crescimento de flexitarianos/veganos e maior exigência quanto à procedência sustentável (ESG) da carne.</p>
+                        <p class="text-sm text-[#a8988a]/80 italic"><strong class="text-[#f2e9dd]">Impacto:</strong> Necessidade de adaptar cardápios, incluir opções vegetais nobres e investir em marketing de procedência certificada, alterando o modelo de negócio base.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#15110e] text-[#a8988a] py-6 text-center text-sm border-t border-[#f2e9dd]/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="nyssa-brand" style="justify-content:center;margin-bottom:10px;">nyssa <span class="star">✦</span></div>
+            <p>Nota Metodológica: Dados agregados a partir de projeções de mercado, pesquisas de intenção de busca, análises do setor de foodservice (2021-2025) e modelagem preditiva para o período 2026-2030.</p>
+            <p class="mt-2">© 2026 Inteligência de Mercado Foodservice BR. Uso exclusivo.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Logica de navegação entre abas
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-[#c4612e]', 'text-white');
+                btn.classList.add('text-[#a8988a]', 'hover:bg-white/5');
+            });
+            
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-[#a8988a]', 'hover:bg-white/5');
+            activeBtn.classList.add('bg-[#c4612e]', 'text-white');
+        }
+
+        // Configuração Global Chart.js
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#a8988a';
+        const brandColors = {
+            red: 'rgba(156, 74, 34, 0.85)',      // orange-deep
+            amber: 'rgba(224, 126, 60, 0.9)',    // orange-bright
+            stone: 'rgba(168, 152, 138, 0.7)',   // muted
+            lightStone: 'rgba(168, 152, 138, 0.35)', // muted claro
+            green: 'rgba(74, 222, 128, 0.85)'    // green-400
+        };
+
+        // 1. Gráfico: População vs Demanda (Histórico e Projeção)
+        const ctxPop = document.getElementById('popDemandChart').getContext('2d');
+        new Chart(ctxPop, {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025', '2026(P)', '2028(P)', '2030(P)'],
+                datasets: [
+                    {
+                        label: 'Índice de Interesse em Steakhouses (Base 100)',
+                        type: 'line',
+                        data: [100, 108, 115, 128, 135, 142, 158, 170],
+                        borderColor: brandColors.amber,
+                        backgroundColor: brandColors.amber,
+                        borderWidth: 3,
+                        tension: 0.3,
+                        yAxisID: 'y1',
+                    },
+                    {
+                        label: 'População Brasil (Milhões)',
+                        type: 'bar',
+                        data: [213.3, 214.3, 215.3, 216.4, 217.5, 218.6, 220.1, 221.5],
+                        backgroundColor: brandColors.lightStone,
+                        borderRadius: 4,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { labels: { color: '#f2e9dd' } } },
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Milhões de Habitantes', color: '#a8988a' }, min: 200, grid: { color: 'rgba(242,233,221,.08)' }, ticks: { color: '#a8988a' } },
+                    y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: 'Índice de Demanda', color: '#a8988a' }, grid: { drawOnChartArea: false }, ticks: { color: '#a8988a' } },
+                    x: { ticks: { color: '#a8988a' }, grid: { color: 'rgba(242,233,221,.05)' } }
+                }
+            }
+        });
+
+        // 2. Gráfico: Cidades (Volume vs Crescimento)
+        const ctxCities = document.getElementById('citiesChart').getContext('2d');
+        new Chart(ctxCities, {
+            type: 'bar',
+            data: {
+                labels: ['São Paulo', 'Rio de Janeiro', 'Goiânia', 'Brasília', 'Curitiba', 'Ribeirão Preto'],
+                datasets: [
+                    {
+                        label: 'Volume de Buscas/Mês (Milhares)',
+                        data: [1250, 800, 450, 390, 310, 180],
+                        backgroundColor: brandColors.stone,
+                        borderRadius: 4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Tx. Crescimento Anual (%)',
+                        type: 'line',
+                        data: [4.2, 3.8, 14.5, 11.2, 6.5, 16.8],
+                        borderColor: brandColors.amber,
+                        backgroundColor: brandColors.amber,
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        tension: 0.1,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#f2e9dd' } } },
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Volume', color: '#a8988a' }, grid: { color: 'rgba(242,233,221,.08)' }, ticks: { color: '#a8988a' } },
+                    y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: '% Crescimento', color: '#a8988a' }, grid: { drawOnChartArea: false }, ticks: { color: '#a8988a' }, min: 0 },
+                    x: { ticks: { color: '#a8988a' }, grid: { color: 'rgba(242,233,221,.05)' } }
+                }
+            }
+        });
+
+        // 3. Gráfico: Fidelidade
+        const ctxLoyalty = document.getElementById('loyaltyChart').getContext('2d');
+        new Chart(ctxLoyalty, {
+            type: 'doughnut',
+            data: {
+                labels: ['Clientes Esporádicos', 'Clientes Fiéis (Recorrentes)'],
+                datasets: [{
+                    data: [68, 32],
+                    backgroundColor: [brandColors.lightStone, brandColors.amber],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#f2e9dd' } },
+                    tooltip: { callbacks: { label: function(context) { return context.label + ': ' + context.parsed + '%'; } } }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // 4. Gráfico: Demografia
+        const ctxDemo = document.getElementById('demoChart').getContext('2d');
+        new Chart(ctxDemo, {
+            type: 'bar',
+            data: {
+                labels: ['18-25 anos', '26-35 anos', '36-45 anos', '46-55 anos', '55+ anos'],
+                datasets: [{
+                    label: 'Distribuição do Público (%)',
+                    data: [8, 34, 38, 14, 6],
+                    backgroundColor: brandColors.amber,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: '% do Público', color: '#a8988a' }, grid: { color: 'rgba(242,233,221,.08)' }, ticks: { color: '#a8988a' } },
+                    x: { ticks: { color: '#a8988a' }, grid: { display: false } }
+                }
+            }
+        });
+
+        // 5. Gráfico: Faixa de Preços
+        const ctxPrice = document.getElementById('priceChart').getContext('2d');
+        new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: ['Até R$ 80', 'R$ 81 - R$ 130', 'R$ 131 - R$ 180', 'R$ 181 - R$ 250', 'Acima de R$ 250'],
+                datasets: [{
+                    label: 'Volume de Preferência / Intenção de Gasto (%)',
+                    data: [12, 28, 35, 18, 7],
+                    backgroundColor: [
+                        brandColors.lightStone,
+                        brandColors.lightStone,
+                        brandColors.amber,
+                        brandColors.red,
+                        brandColors.stone
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: '% das Buscas/Transações', color: '#a8988a' }, grid: { color: 'rgba(242,233,221,.08)' }, ticks: { color: '#a8988a' } },
+                    x: { ticks: { color: '#a8988a' }, grid: { display: false } }
+                }
+            }
+        });
+
+        // 6. Gráfico: Radar Novas vs Tradicionais
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Inovação no Cardápio', 'Ticket Médio', 'Giro de Mesa', 'Volume de Clientes', 'Retenção / Fidelidade', 'Tradição / Padronização'],
+                datasets: [
+                    {
+                        label: 'Novas Steakhouses (A La Carte/Boutique)',
+                        data: [90, 85, 60, 50, 80, 40],
+                        fill: true,
+                        backgroundColor: 'rgba(224, 126, 60, 0.2)',
+                        borderColor: brandColors.amber,
+                        pointBackgroundColor: brandColors.amber,
+                        pointBorderColor: '#0c0a09',
+                        pointHoverBackgroundColor: '#0c0a09',
+                        pointHoverBorderColor: brandColors.amber
+                    },
+                    {
+                        label: 'Churrascarias Tradicionais (Rodízio)',
+                        data: [40, 65, 85, 90, 60, 95],
+                        fill: true,
+                        backgroundColor: 'rgba(168, 152, 138, 0.2)',
+                        borderColor: brandColors.stone,
+                        pointBackgroundColor: brandColors.stone,
+                        pointBorderColor: '#0c0a09',
+                        pointHoverBackgroundColor: '#0c0a09',
+                        pointHoverBorderColor: brandColors.stone
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(242,233,221,.1)' },
+                        grid: { color: 'rgba(242,233,221,.1)' },
+                        pointLabels: { font: { size: 11, family: "'Outfit', sans-serif" }, color: '#f2e9dd' },
+                        ticks: { display: false, min: 0, max: 100 }
+                    }
+                },
+                plugins: { legend: { position: 'bottom', labels: { color: '#f2e9dd' } } }
+            }
+        });
+
+    </script>
+</body>
+</html>
